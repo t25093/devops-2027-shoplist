@@ -1,11 +1,12 @@
 services:
 
+  # מסד הנתונים של ShopList. רק ה-backend מדבר איתו
   postgres:
     image: postgres:15-alpine
     environment:
       POSTGRES_DB: shoplist
       POSTGRES_USER: shopuser
-      POSTGRES_PASSWORD: shoppass
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - postgres-data:/var/lib/postgresql/data
       - ../sql/init.sql:/docker-entrypoint-initdb.d/init.sql
@@ -15,6 +16,7 @@ services:
       timeout: 5s
       retries: 5
 
+  # ה-API ב-Python: מדבר עם postgres, ומקבל בקשות מ-Nginx ומ-stats
   backend:
     build:
       context: ../app/backend
@@ -22,11 +24,12 @@ services:
       DB_HOST: postgres
       DB_NAME: shoplist
       DB_USER: shopuser
-      DB_PASSWORD: shoppass
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
     depends_on:
       postgres:
         condition: service_healthy
 
+  # סטטיסטיקות ב-Node.js: מבקש את המוצרים מה-backend ומחשב סיכום
   stats:
     build:
       context: ../app/stats
@@ -35,6 +38,7 @@ services:
     depends_on:
       - backend
 
+  # Nginx: מגיש את האתר לדפדפן ומעביר את בקשות ה-API ל-backend ול-stats
   frontend:
     build:
       context: ../app/frontend
