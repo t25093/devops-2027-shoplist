@@ -1,0 +1,10 @@
+FROM ____ AS ____
+WORKDIR /app
+COPY ____ ____ ____ ____ ./
+RUN ____
+
+# שלב 2: הרצה (מגש ההגשה)
+FROM ____
+COPY --from=____ ____ /usr/share/nginx/html/
+COPY nginx.config/etc/nginx/conf.d/default.conf
+EXPOSE 80
