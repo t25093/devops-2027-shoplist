@@ -1,0 +1,16 @@
+imagePullPolicy: IfNotPresent
+
+backend:
+  image:
+    repository: ghcr.io/t25093/shoplist-backend
+    tag: latest
+
+stats:
+  image:
+    repository: ghcr.io/t25093/shoplist-stats
+    tag: latest
+
+frontend:
+  image:
+    repository: ghcr.io/t25093/shoplist-frontend
+    tag: latest
