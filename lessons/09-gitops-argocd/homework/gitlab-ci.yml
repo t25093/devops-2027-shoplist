@@ -1,0 +1,27 @@
+stages:
+  - test
+  - build
+
+test:
+  stage: test
+  image: python:3.11
+  script:
+    - python -m py_compile app/backend/*.py
+    - pip install -r app/backend/requirements.txt
+    - pip install pytest
+    - cd app/backend
+    - python -m pytest test_app.py
+
+build:
+  stage: build
+  image: docker:27
+  services:
+    - docker:27-dind
+  parallel:
+    matrix:
+      - SERVICE: [backend, stats, frontend]
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+    - IMAGE="$CI_REGISTRY_IMAGE/$SERVICE:$CI_COMMIT_SHORT_SHA"
+    - docker build -t "$IMAGE" "app/$SERVICE"
+    - docker push "$IMAGE"
