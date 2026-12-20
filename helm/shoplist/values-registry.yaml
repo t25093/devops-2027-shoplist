@@ -3,14 +3,14 @@ imagePullPolicy: IfNotPresent
 backend:
   image:
     repository: ghcr.io/t25093/shoplist-backend
-    tag: "b2dea58"
+    tag: "086b6ce"
 
 stats:
   image:
     repository: ghcr.io/t25093/shoplist-stats
-    tag: "b2dea58"
+    tag: "086b6ce"
 
 frontend:
   image:
     repository: ghcr.io/t25093/shoplist-frontend
-    tag: "b2dea58"
+    tag: "086b6ce"
